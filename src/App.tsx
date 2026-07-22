@@ -866,23 +866,6 @@ export default function App() {
           <a href="#standorte">{t.locations}</a>
           <a href="#kontakt">{t.contact}</a>
         </nav>
-        <div className="language-select">
-          <label className="sr-only" htmlFor="language">
-            {t.selectLanguage}
-          </label>
-          <select
-            id="language"
-            value={lang}
-            onChange={(e) => setLang(e.target.value as Lang)}
-            aria-label={t.selectLanguage}
-          >
-            {languages.map((l) => (
-              <option key={l.code} value={l.code}>
-                {l.flag} {l.name}
-              </option>
-            ))}
-          </select>
-        </div>
         <button
           ref={menuButton}
           className="menu-toggle"
@@ -915,6 +898,28 @@ export default function App() {
         </div>
       </header>
       <main id="top">
+        <section className="language-section" aria-labelledby="language-title">
+          <div className="wrap">
+            <h2 id="language-title">{t.selectLanguage}</h2>
+            <div className="language-buttons">
+              {languages.map((language) => (
+                <button
+                  key={language.code}
+                  type="button"
+                  lang={language.code}
+                  dir={language.code === "ar" ? "rtl" : "ltr"}
+                  className={lang === language.code ? "active" : ""}
+                  aria-pressed={lang === language.code}
+                  aria-label={`${language.name} – ${t.selectLanguage}`}
+                  onClick={() => setLang(language.code)}
+                >
+                  <span aria-hidden="true">{language.flag}</span>
+                  <span>{language.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
         <section id="standorte" className="location-sticky first-content">
           <div
             className="location-switch wrap"
