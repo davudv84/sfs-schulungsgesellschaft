@@ -49,7 +49,6 @@ const ui = {
     end: "Ende",
     days: "Tage",
     time: "Zeit",
-    teacher: "Lehrkraft",
     room: "Raum",
     level: "Niveau",
     scope: "Umfang",
@@ -86,7 +85,6 @@ const ui = {
     end: "End",
     days: "Days",
     time: "Time",
-    teacher: "Teacher",
     room: "Room",
     level: "Level",
     scope: "Scope",
@@ -122,7 +120,6 @@ const ui = {
     end: "Кінець",
     days: "Дні",
     time: "Час",
-    teacher: "Викладач",
     room: "Аудиторія",
     level: "Рівень",
     scope: "Обсяг",
@@ -159,7 +156,6 @@ const ui = {
     end: "Окончание",
     days: "Дни",
     time: "Время",
-    teacher: "Преподаватель",
     room: "Аудитория",
     level: "Уровень",
     scope: "Объём",
@@ -195,7 +191,6 @@ const ui = {
     end: "Bitiş",
     days: "Günler",
     time: "Saat",
-    teacher: "Öğretmen",
     room: "Sınıf",
     level: "Seviye",
     scope: "Kapsam",
@@ -232,7 +227,6 @@ const ui = {
     end: "Kraj",
     days: "Dani",
     time: "Vreme",
-    teacher: "Predavač",
     room: "Učionica",
     level: "Nivo",
     scope: "Obim",
@@ -269,7 +263,6 @@ const ui = {
     end: "النهاية",
     days: "الأيام",
     time: "الوقت",
-    teacher: "المعلّم",
     room: "القاعة",
     level: "المستوى",
     scope: "الحجم",
@@ -370,10 +363,6 @@ function CourseCard({
         <div>
           <dt>{t.time}</dt>
           <dd>{course.time.replace(" Uhr", "")}</dd>
-        </div>
-        <div>
-          <dt>{t.teacher}</dt>
-          <dd>{course.teacher}</dd>
         </div>
         <div>
           <dt>{t.room}</dt>
