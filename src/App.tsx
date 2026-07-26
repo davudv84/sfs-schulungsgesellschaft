@@ -561,10 +561,10 @@ export default function App() {
             {count} {t.plural}
           </p>
           {count > 0 ? (
-            <div className="course-grid">
+            <div className="course-grid" key={lang}>
               {visible.map((c) => (
                 <CourseCard
-                  key={c.id}
+                  key={`${lang}-${c.id}`}
                   course={c}
                   t={t}
                   courseText={courseText}
