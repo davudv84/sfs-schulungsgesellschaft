@@ -334,7 +334,7 @@ function CourseCard({
       </div>
       <h3>{title}</h3>
       <dl>
-        <div>
+        <div className="meta-location">
           <dt>{t.location}</dt>
           <dd>
             {course.format === "online"
@@ -343,33 +343,33 @@ function CourseCard({
           </dd>
         </div>
         {course.scope && (
-          <div>
+          <div className="meta-scope">
             <dt>{t.scope}</dt>
             <dd>{formatScope(course.scope, courseText)}</dd>
           </div>
         )}
-        <div>
+        <div className="meta-start">
           <dt>{t.start}</dt>
           <dd>{course.startDate}</dd>
         </div>
-        <div>
+        <div className="meta-end">
           <dt>{t.end}</dt>
           <dd>{course.endDate ?? courseText.openEndDate}</dd>
         </div>
-        <div>
+        <div className="meta-days">
           <dt>{t.days}</dt>
           <dd>{courseText.days[course.daysKey]}</dd>
         </div>
-        <div>
+        <div className="meta-time">
           <dt>{t.time}</dt>
           <dd>{course.time.replace(" Uhr", "")}</dd>
         </div>
-        <div>
+        <div className="meta-room">
           <dt>{t.room}</dt>
           <dd>{formatRoom(course, courseText)}</dd>
         </div>
         {course.status ? (
-          <div>
+          <div className="meta-status">
             <dt>{t.status}</dt>
             <dd>{courseText.statuses[course.status]}</dd>
           </div>

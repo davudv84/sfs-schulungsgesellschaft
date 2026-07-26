@@ -722,8 +722,38 @@
   .course-card dl {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "location time"
+      "start days"
+      "end room"
+      "scope scope"
+      "status status";
     gap: 0 20px;
     margin-bottom: 24px;
+  }
+  .course-card .meta-location {
+    grid-area: location;
+  }
+  .course-card .meta-start {
+    grid-area: start;
+  }
+  .course-card .meta-end {
+    grid-area: end;
+  }
+  .course-card .meta-time {
+    grid-area: time;
+  }
+  .course-card .meta-days {
+    grid-area: days;
+  }
+  .course-card .meta-room {
+    grid-area: room;
+  }
+  .course-card .meta-scope {
+    grid-area: scope;
+  }
+  .course-card .meta-status {
+    grid-area: status;
   }
   .course-card dl div {
     display: block;
