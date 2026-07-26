@@ -1,8 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { courses, type Course } from "./data/courses";
+import {
+  courseTranslations,
+  type CourseTranslation,
+  type Lang,
+} from "./data/courseTranslations";
+import { courses, type Course, type CourseScope } from "./data/courses";
 import "./App.css";
 
-type Lang = "de" | "en" | "uk" | "ru" | "tr" | "sr" | "ar";
 type Filter =
   | "all"
   | "integration"
@@ -284,35 +288,71 @@ const ui = {
 
 function matchesFilter(course: Course, filter: Filter) {
   if (filter === "all") return true;
-  if (filter === "integration") return course.category === "Integrationskurs";
-  if (filter === "alpha") return course.category === "Alphabetisierung";
-  if (filter === "b2") return course.category.startsWith("Berufssprachkurs");
-  if (filter === "morning") return course.schedule.includes("Vormittag");
-  if (filter === "afternoon") return course.schedule.includes("Nachmittag");
-  if (filter === "evening") return course.schedule.includes("Abend");
-  return course.format !== "Präsenz";
+  if (filter === "integration") return course.category === "integration";
+  if (filter === "alpha") return course.category === "literacy";
+  if (filter === "b2") {
+    return (
+      course.category === "vocationalB1" ||
+      course.category === "vocationalB2"
+    );
+  }
+  if (filter === "morning") return course.timeCategory === "morning";
+  if (filter === "afternoon") return course.timeCategory === "afternoon";
+  if (filter === "evening") return course.timeCategory === "evening";
+  return course.format !== "inPerson";
 }
 
-function CourseCard({ course, t }: { course: Course; t: typeof ui.de }) {
-  const title = `${course.courseTitle} ${course.courseNumber}`;
+function formatScope(
+  scope: CourseScope,
+  courseText: CourseTranslation,
+): string {
+  const label =
+    scope.kind === "deufo" ? "DeuFö" : courseText.formats[scope.kind];
+  return `${label} – ${scope.units} ${courseText.teachingUnits}`;
+}
+
+function formatRoom(
+  course: Course,
+  courseText: CourseTranslation,
+): string {
+  if (course.format === "online" || course.room === "virtual") {
+    return courseText.virtualRoom;
+  }
+  return `${courseText.room} ${course.room}`;
+}
+
+function CourseCard({
+  course,
+  t,
+  courseText,
+}: {
+  course: Course;
+  t: typeof ui.de;
+  courseText: CourseTranslation;
+}) {
+  const title = `${courseText.titles[course.titleKey]} ${course.courseNumber}`;
   return (
     <article className="course-card">
       <div className="card-top">
-        <p>{course.category}</p>
-        <span className={course.format !== "Präsenz" ? "online" : ""}>
-          {course.format}
+        <p>{courseText.categories[course.category]}</p>
+        <span className={course.format !== "inPerson" ? "online" : ""}>
+          {courseText.formats[course.format]}
         </span>
       </div>
       <h3>{title}</h3>
       <dl>
         <div>
           <dt>{t.location}</dt>
-          <dd>{course.format === "Online" ? t.online : course.location}</dd>
+          <dd>
+            {course.format === "online"
+              ? courseText.formats.online
+              : course.location}
+          </dd>
         </div>
-        {course.additionalInfo && (
+        {course.scope && (
           <div>
             <dt>{t.scope}</dt>
-            <dd>{course.additionalInfo}</dd>
+            <dd>{formatScope(course.scope, courseText)}</dd>
           </div>
         )}
         <div>
@@ -321,11 +361,11 @@ function CourseCard({ course, t }: { course: Course; t: typeof ui.de }) {
         </div>
         <div>
           <dt>{t.end}</dt>
-          <dd>{course.endDate || "—"}</dd>
+          <dd>{course.endDate ?? courseText.openEndDate}</dd>
         </div>
         <div>
           <dt>{t.days}</dt>
-          <dd>{course.days.replace("Montag bis Freitag", "Mo–Fr")}</dd>
+          <dd>{courseText.days[course.daysKey]}</dd>
         </div>
         <div>
           <dt>{t.time}</dt>
@@ -337,12 +377,18 @@ function CourseCard({ course, t }: { course: Course; t: typeof ui.de }) {
         </div>
         <div>
           <dt>{t.room}</dt>
-          <dd>{course.format === "Online" ? t.online : course.room}</dd>
+          <dd>{formatRoom(course, courseText)}</dd>
         </div>
+        {course.status ? (
+          <div>
+            <dt>{t.status}</dt>
+            <dd>{courseText.statuses[course.status]}</dd>
+          </div>
+        ) : null}
       </dl>
       <a
         className="card-cta"
-        href={`mailto:info@sfs-schulung.de?subject=${encodeURIComponent(`Anmeldung: ${title}`)}`}
+        href={`mailto:info@sfs-schulung.de?subject=${encodeURIComponent(`${courseText.registrationSubject}: ${title}`)}`}
       >
         {t.register}
         <span aria-hidden="true">→</span>
@@ -360,6 +406,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const t = ui[lang];
+  const courseText = courseTranslations[lang];
   const visible = useMemo(
     () =>
       courses.filter(
@@ -516,7 +563,12 @@ export default function App() {
           {count > 0 ? (
             <div className="course-grid">
               {visible.map((c) => (
-                <CourseCard key={c.id} course={c} t={t} />
+                <CourseCard
+                  key={c.id}
+                  course={c}
+                  t={t}
+                  courseText={courseText}
+                />
               ))}
             </div>
           ) : (
