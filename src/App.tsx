@@ -282,422 +282,24 @@ const ui = {
   },
 };
 
-type Localized = Record<Lang, string>;
-type MCourse = {
-  id: string;
-  category: Exclude<
-    Filter,
-    "all" | "morning" | "afternoon" | "evening" | "online"
-  >;
-  title: Localized;
-  subtitle: Localized;
-  level: string;
-  scope: string;
-  place: Localized;
-  suitable: Localized;
-  available: boolean;
-  online?: boolean;
-};
-const L = (
-  de: string,
-  en: string,
-  uk: string,
-  ru: string,
-  tr: string,
-  sr: string,
-  ar: string,
-): Localized => ({ de, en, uk, ru, tr, sr, ar });
-const available = L(
-  "Plätze verfügbar / laufender Einstieg",
-  "Places available / rolling entry",
-  "Є місця / постійний вступ",
-  "Есть места / непрерывный набор",
-  "Yer mevcut / sürekli katılım",
-  "Ima mesta / kontinuirani upis",
-  "أماكن متاحة / انضمام مستمر",
-);
-const request = L(
-  "Auf Anfrage",
-  "On request",
-  "За запитом",
-  "По запросу",
-  "Talep üzerine",
-  "Na upit",
-  "عند الطلب",
-);
-const mulheimCourses: MCourse[] = [
-  {
-    id: "mh-b2-repeat",
-    category: "b2",
-    title: L(
-      "Berufssprachkurs B2 – Prüfungsvorbereitung (Wiederholer)",
-      "Vocational Language Course B2 – Exam Preparation (Repeaters)",
-      "Професійний мовний курс B2 — підготовка до іспиту (повторний)",
-      "Профессиональный курс B2 — подготовка к экзамену (повторный)",
-      "Mesleki Dil Kursu B2 – Sınav Hazırlığı (Tekrar)",
-      "Stručni jezički kurs B2 – priprema ispita (ponavljači)",
-      "دورة اللغة المهنية B2 – التحضير للامتحان (إعادة)",
-    ),
-    subtitle: L(
-      "Prüfungsvorbereitung B2 – gezielt zum Bestehen",
-      "B2 exam preparation – focused on passing",
-      "Підготовка B2 — цілеспрямовано до успіху",
-      "Подготовка B2 — целенаправленно к сдаче",
-      "B2 sınav hazırlığı – başarıya odaklı",
-      "Priprema B2 – ciljano do uspeha",
-      "التحضير لامتحان B2 – بهدف النجاح",
-    ),
-    level: "B2",
-    scope: "200 UE",
-    place: L(
-      "Mülheim an der Ruhr und online",
-      "Mülheim an der Ruhr and online",
-      "Мюльгайм-ан-дер-Рур та онлайн",
-      "Мюльхайм-ан-дер-Рур и онлайн",
-      "Mülheim an der Ruhr ve çevrimiçi",
-      "Mülheim an der Ruhr i onlajn",
-      "مولهايم آن دير رور وعبر الإنترنت",
-    ),
-    suitable: L(
-      "Personen, die den DTB B2 nicht bestanden haben",
-      "People who did not pass the B2 job-related German test (DTB)",
-      "Для тих, хто не склав професійний іспит DTB B2",
-      "Для тех, кто не сдал профессиональный экзамен DTB B2",
-      "DTB B2 mesleki Almanca sınavını geçemeyenler",
-      "Za osobe koje nisu položile DTB B2",
-      "لمن لم ينجحوا في اختبار الألمانية المهنية DTB B2",
-    ),
-    available: true,
-    online: true,
-  },
-  {
-    id: "mh-company",
-    category: "b2",
-    title: L(
-      "Sprachkurse (DaF/DaZ) für Unternehmen",
-      "German Courses (DaF/DaZ) for Companies",
-      "Курси німецької (DaF/DaZ) для компаній",
-      "Курсы немецкого (DaF/DaZ) для компаний",
-      "Şirketler için Almanca Kursları (DaF/DaZ)",
-      "Kursevi nemačkog (DaF/DaZ) za kompanije",
-      "دورات الألمانية (DaF/DaZ) للشركات",
-    ),
-    subtitle: L(
-      "Firmen-Deutschkurs – genau nach Bedarf",
-      "Corporate German course – tailored to your needs",
-      "Корпоративна німецька — відповідно до потреб",
-      "Корпоративный немецкий — точно по потребностям",
-      "Kurumsal Almanca – ihtiyaca özel",
-      "Poslovni nemački – prema potrebama",
-      "الألمانية للشركات – حسب الاحتياج",
-    ),
-    level: "—",
-    scope: "—",
-    place: L(
-      "Im Unternehmen, vor Ort und online",
-      "In-house, on-site and online",
-      "У компанії, на місці та онлайн",
-      "В компании, на месте и онлайн",
-      "Şirket içinde, yerinde ve çevrimiçi",
-      "U firmi, na lokaciji i onlajn",
-      "داخل الشركة وفي الموقع وعبر الإنترنت",
-    ),
-    suitable: L(
-      "Unternehmen mit mehrsprachigen Teams",
-      "Companies with multilingual teams",
-      "Компанії з багатомовними командами",
-      "Компании с многоязычными командами",
-      "Çok dilli ekiplere sahip şirketler",
-      "Kompanije sa višejezičnim timovima",
-      "الشركات ذات الفرق متعددة اللغات",
-    ),
-    available: false,
-    online: true,
-  },
-  {
-    id: "mh-kita",
-    category: "b2",
-    title: L(
-      "Berufssprachkurs – Frühpädagogik B2",
-      "Vocational Language Course – Early Childhood Education B2",
-      "Професійний курс — дошкільна освіта B2",
-      "Профессиональный курс — дошкольная педагогика B2",
-      "Mesleki Dil Kursu – Erken Çocukluk Eğitimi B2",
-      "Stručni jezički kurs – predškolsko obrazovanje B2",
-      "دورة اللغة المهنية – التربية المبكرة B2",
-    ),
-    subtitle: L(
-      "Deutsch für Kita und Erziehung, Stufe B2",
-      "German for daycare and education, level B2",
-      "Німецька для дитсадка й виховання, B2",
-      "Немецкий для детсада и воспитания, B2",
-      "Kreş ve eğitim için Almanca, B2",
-      "Nemački za vrtić i obrazovanje, B2",
-      "الألمانية للحضانة والتربية، B2",
-    ),
-    level: "B2",
-    scope: "500 UE",
-    place: L(
-      "Mülheim an der Ruhr",
-      "Mülheim an der Ruhr",
-      "Мюльгайм-ан-дер-Рур",
-      "Мюльхайм-ан-дер-Рур",
-      "Mülheim an der Ruhr",
-      "Mülheim an der Ruhr",
-      "مولهايم آن دير رور",
-    ),
-    suitable: L(
-      "Beschäftigte in der Frühpädagogik ab B1",
-      "Early-childhood education employees starting from B1",
-      "Працівники дошкільної освіти від B1",
-      "Работники дошкольного образования с B1",
-      "B1 seviyesinden erken çocukluk eğitimi çalışanları",
-      "Zaposleni u predškolstvu od B1",
-      "العاملون في التربية المبكرة بدءًا من B1",
-    ),
-    available: true,
-  },
-  {
-    id: "mh-ik",
-    category: "integration",
-    title: L(
-      "Integrationskurs – Sprachkurs (A1–B1)",
-      "Integration Course – Language Course (A1–B1)",
-      "Інтеграційний мовний курс (A1–B1)",
-      "Интеграционный языковой курс (A1–B1)",
-      "Entegrasyon Dil Kursu (A1–B1)",
-      "Integracioni jezički kurs (A1–B1)",
-      "دورة الاندماج اللغوية (A1–B1)",
-    ),
-    subtitle: L(
-      "Deutsch von Anfang an bis B1",
-      "German from the beginning to B1",
-      "Німецька від початку до B1",
-      "Немецкий с нуля до B1",
-      "Başlangıçtan B1’e Almanca",
-      "Nemački od početka do B1",
-      "الألمانية من البداية حتى B1",
-    ),
-    level: "A1–B1",
-    scope: "600 UE",
-    place: L(
-      "Mülheim an der Ruhr",
-      "Mülheim an der Ruhr",
-      "Мюльгайм-ан-дер-Рур",
-      "Мюльхайм-ан-дер-Рур",
-      "Mülheim an der Ruhr",
-      "Mülheim an der Ruhr",
-      "مولهايم آن دير رور",
-    ),
-    suitable: L(
-      "Neu in Deutschland oder mit geringen Deutschkenntnissen",
-      "People new to Germany or with little German knowledge",
-      "Нові в Німеччині або з початковою німецькою",
-      "Новички в Германии или с небольшими знаниями немецкого",
-      "Almanya’da yeni olanlar veya az Almanca bilenler",
-      "Novi u Nemačkoj ili sa malo znanja nemačkog",
-      "الجدد في ألمانيا أو ذوو المعرفة القليلة بالألمانية",
-    ),
-    available: true,
-  },
-  {
-    id: "mh-orientation",
-    category: "integration",
-    title: L(
-      "Orientierungskurs",
-      "Orientation Course",
-      "Орієнтаційний курс",
-      "Ориентационный курс",
-      "Oryantasyon Kursu",
-      "Orijentacioni kurs",
-      "دورة التوجيه",
-    ),
-    subtitle: L(
-      "Leben in Deutschland: Recht, Geschichte und Alltag",
-      "Life in Germany: law, history and everyday life",
-      "Життя в Німеччині: право, історія та побут",
-      "Жизнь в Германии: право, история и быт",
-      "Almanya’da yaşam: hukuk, tarih ve günlük hayat",
-      "Život u Nemačkoj: pravo, istorija i svakodnevica",
-      "الحياة في ألمانيا: القانون والتاريخ والحياة اليومية",
-    ),
-    level: "LiD",
-    scope: "100 UE",
-    place: L(
-      "Mülheim an der Ruhr",
-      "Mülheim an der Ruhr",
-      "Мюльгайм-ан-дер-Рур",
-      "Мюльхайм-ан-дер-Рур",
-      "Mülheim an der Ruhr",
-      "Mülheim an der Ruhr",
-      "مولهايم آن دير رور",
-    ),
-    suitable: L(
-      "Teilnehmende nach Abschluss des Sprachkurses",
-      "Participants after completing the language course",
-      "Учасники після завершення мовного курсу",
-      "Участники после завершения языкового курса",
-      "Dil kursunu tamamlayan katılımcılar",
-      "Polaznici nakon završenog jezičkog kursa",
-      "المشاركون بعد إتمام دورة اللغة",
-    ),
-    available: true,
-  },
-  {
-    id: "mh-b2-base",
-    category: "b2",
-    title: L(
-      "Berufssprachkurs – Basiskurs B2",
-      "Vocational Language Course – Basic Course B2",
-      "Професійний мовний курс — базовий B2",
-      "Профессиональный языковой курс — базовый B2",
-      "Mesleki Dil Kursu – Temel Kurs B2",
-      "Stručni jezički kurs – osnovni B2",
-      "دورة اللغة المهنية – الأساسية B2",
-    ),
-    subtitle: L(
-      "Deutsch für den Beruf, Niveau B2",
-      "German for work, level B2",
-      "Німецька для роботи, B2",
-      "Немецкий для работы, B2",
-      "Meslek için Almanca, B2",
-      "Nemački za posao, B2",
-      "الألمانية للعمل، B2",
-    ),
-    level: "B2",
-    scope: "400–500 UE",
-    place: L(
-      "Mülheim an der Ruhr",
-      "Mülheim an der Ruhr",
-      "Мюльгайм-ан-дер-Рур",
-      "Мюльхайм-ан-дер-Рур",
-      "Mülheim an der Ruhr",
-      "Mülheim an der Ruhr",
-      "مولهايم آن دير رور",
-    ),
-    suitable: L(
-      "Personen, die B2 für Arbeit oder Ausbildung benötigen",
-      "People who need B2 German for work or vocational training",
-      "Ті, кому B2 потрібен для роботи чи навчання",
-      "Те, кому B2 нужен для работы или обучения",
-      "İş veya mesleki eğitim için B2 gerekenler",
-      "Osobe kojima je B2 potreban za posao ili obuku",
-      "من يحتاجون B2 للعمل أو التدريب المهني",
-    ),
-    available: true,
-  },
-  {
-    id: "mh-c1-base",
-    category: "b2",
-    title: L(
-      "Berufssprachkurs – Basiskurs C1",
-      "Vocational Language Course – Basic Course C1",
-      "Професійний мовний курс — базовий C1",
-      "Профессиональный языковой курс — базовый C1",
-      "Mesleki Dil Kursu – Temel Kurs C1",
-      "Stručni jezički kurs – osnovni C1",
-      "دورة اللغة المهنية – الأساسية C1",
-    ),
-    subtitle: L(
-      "Deutsch für den Beruf, Niveau C1",
-      "German for work, level C1",
-      "Німецька для роботи, C1",
-      "Немецкий для работы, C1",
-      "Meslek için Almanca, C1",
-      "Nemački za posao, C1",
-      "الألمانية للعمل، C1",
-    ),
-    level: "C1",
-    scope: "400 UE",
-    place: L(
-      "Mülheim an der Ruhr",
-      "Mülheim an der Ruhr",
-      "Мюльгайм-ан-дер-Рур",
-      "Мюльхайм-ан-дер-Рур",
-      "Mülheim an der Ruhr",
-      "Mülheim an der Ruhr",
-      "مولهايم آن دير رور",
-    ),
-    suitable: L(
-      "Berufe mit C1-Anforderung, ausgehend von B2",
-      "Professions requiring C1 German, starting from B2",
-      "Професії з вимогою C1, починаючи з B2",
-      "Профессии с требованием C1, начиная с B2",
-      "B2’den başlayarak C1 gerektiren meslekler",
-      "Profesije koje zahtevaju C1, počevši od B2",
-      "المهن التي تتطلب C1 بدءًا من B2",
-    ),
-    available: false,
-  },
-  {
-    id: "mh-alpha",
-    category: "alpha",
-    title: L(
-      "Alphabetisierungskurs – Wiederholer (A2–B1)",
-      "Literacy Course – Repeaters (A2–B1)",
-      "Курс грамотності — повторний (A2–B1)",
-      "Курс грамотности — повторный (A2–B1)",
-      "Okuma Yazma Kursu – Tekrar (A2–B1)",
-      "Kurs opismenjavanja – ponavljači (A2–B1)",
-      "دورة محو الأمية – إعادة (A2–B1)",
-    ),
-    subtitle: L(
-      "Lesen und Schreiben vertiefen",
-      "Deepen reading and writing skills",
-      "Поглиблення читання й письма",
-      "Углубление навыков чтения и письма",
-      "Okuma ve yazmayı geliştirme",
-      "Unapređenje čitanja i pisanja",
-      "تعميق مهارات القراءة والكتابة",
-    ),
-    level: "A2–B1",
-    scope: "300 UE",
-    place: L(
-      "Mülheim an der Ruhr",
-      "Mülheim an der Ruhr",
-      "Мюльгайм-ан-дер-Рур",
-      "Мюльхайм-ан-дер-Рур",
-      "Mülheim an der Ruhr",
-      "Mülheim an der Ruhr",
-      "مولهايم آن دير رور",
-    ),
-    suitable: L(
-      "Wiederholende oder fortsetzende Teilnehmende eines Alphabetisierungskurses",
-      "Participants repeating or continuing a literacy course",
-      "Учасники, які повторюють або продовжують курс грамотності",
-      "Участники, повторяющие или продолжающие курс грамотности",
-      "Okuma yazma kursunu tekrarlayan veya sürdürenler",
-      "Polaznici koji ponavljaju ili nastavljaju kurs opismenjavanja",
-      "المشاركون الذين يعيدون أو يواصلون دورة محو الأمية",
-    ),
-    available: true,
-  },
-];
-
-function matchesOberhausen(course: Course, filter: Filter) {
+function matchesFilter(course: Course, filter: Filter) {
   if (filter === "all") return true;
   if (filter === "integration") return course.category === "Integrationskurs";
   if (filter === "alpha") return course.category === "Alphabetisierung";
-  if (filter === "b2") return course.category.includes("B2");
+  if (filter === "b2") return course.category.startsWith("Berufssprachkurs");
   if (filter === "morning") return course.schedule.includes("Vormittag");
   if (filter === "afternoon") return course.schedule.includes("Nachmittag");
   if (filter === "evening") return course.schedule.includes("Abend");
-  return course.format === "Online";
-}
-function matchesMulheim(course: MCourse, filter: Filter) {
-  if (filter === "all") return true;
-  if (filter === "online") return !!course.online;
-  if (["morning", "afternoon", "evening"].includes(filter)) return false;
-  return course.category === filter;
+  return course.format !== "Präsenz";
 }
 
-function OberhausenCard({ course, t }: { course: Course; t: typeof ui.de }) {
+function CourseCard({ course, t }: { course: Course; t: typeof ui.de }) {
   const title = `${course.courseTitle} ${course.courseNumber}`;
   return (
     <article className="course-card">
       <div className="card-top">
         <p>{course.category}</p>
-        <span className={course.format === "Online" ? "online" : ""}>
+        <span className={course.format !== "Präsenz" ? "online" : ""}>
           {course.format}
         </span>
       </div>
@@ -707,6 +309,12 @@ function OberhausenCard({ course, t }: { course: Course; t: typeof ui.de }) {
           <dt>{t.location}</dt>
           <dd>{course.format === "Online" ? t.online : course.location}</dd>
         </div>
+        {course.additionalInfo && (
+          <div>
+            <dt>{t.scope}</dt>
+            <dd>{course.additionalInfo}</dd>
+          </div>
+        )}
         <div>
           <dt>{t.start}</dt>
           <dd>{course.startDate}</dd>
@@ -742,63 +350,6 @@ function OberhausenCard({ course, t }: { course: Course; t: typeof ui.de }) {
     </article>
   );
 }
-function MulheimCard({
-  course,
-  lang,
-  t,
-}: {
-  course: MCourse;
-  lang: Lang;
-  t: typeof ui.de;
-}) {
-  return (
-    <article className="course-card general-card">
-      <div className="card-top">
-        <p>
-          {course.level === "A1–B1" || course.level === "LiD"
-            ? t.integration
-            : course.category === "alpha"
-              ? t.alpha
-              : t.b2}
-        </p>
-        <span className={course.available ? "available" : "request"}>
-          {course.available ? available[lang] : request[lang]}
-        </span>
-      </div>
-      <h3>{course.title[lang]}</h3>
-      <p className="course-subtitle">{course.subtitle[lang]}</p>
-      <dl>
-        <div>
-          <dt>{t.level}</dt>
-          <dd>{course.level}</dd>
-        </div>
-        <div>
-          <dt>{t.scope}</dt>
-          <dd>{course.scope}</dd>
-        </div>
-        <div>
-          <dt>{t.location}</dt>
-          <dd>{course.place[lang]}</dd>
-        </div>
-        <div className="wide-meta">
-          <dt>{t.suitable}</dt>
-          <dd>{course.suitable[lang]}</dd>
-        </div>
-        <div className="wide-meta">
-          <dt>{t.status}</dt>
-          <dd>{course.available ? available[lang] : request[lang]}</dd>
-        </div>
-      </dl>
-      <a
-        className="card-cta"
-        href={`mailto:info@sfs-schulung.de?subject=${encodeURIComponent(`${course.available ? t.register : t.request}: ${course.title[lang]}`)}`}
-      >
-        {course.available ? t.register : t.request}
-        <span aria-hidden="true">→</span>
-      </a>
-    </article>
-  );
-}
 
 export default function App() {
   const [lang, setLang] = useState<Lang>("de");
@@ -809,18 +360,14 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const t = ui[lang];
-  const obVisible = useMemo(
+  const visible = useMemo(
     () =>
       courses.filter(
-        (c) => c.location === "Oberhausen" && matchesOberhausen(c, filter),
+        (c) => c.location === location && matchesFilter(c, filter),
       ),
-    [filter],
+    [location, filter],
   );
-  const mhVisible = useMemo(
-    () => mulheimCourses.filter((c) => matchesMulheim(c, filter)),
-    [filter],
-  );
-  const count = location === "Oberhausen" ? obVisible.length : mhVisible.length;
+  const count = visible.length;
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -968,13 +515,9 @@ export default function App() {
           </p>
           {count > 0 ? (
             <div className="course-grid">
-              {location === "Oberhausen"
-                ? obVisible.map((c) => (
-                    <OberhausenCard key={c.id} course={c} t={t} />
-                  ))
-                : mhVisible.map((c) => (
-                    <MulheimCard key={c.id} course={c} lang={lang} t={t} />
-                  ))}
+              {visible.map((c) => (
+                <CourseCard key={c.id} course={c} t={t} />
+              ))}
             </div>
           ) : (
             <div className="empty">
