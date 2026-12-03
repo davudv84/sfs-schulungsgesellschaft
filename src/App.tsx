@@ -377,7 +377,7 @@ function CourseCard({
       </dl>
       <a
         className="card-cta"
-        href={`mailto:info@sfs-schulung.de?subject=${encodeURIComponent(`${courseText.registrationSubject}: ${title}`)}`}
+        href={`mailto:mh@sfs.nrw?subject=${encodeURIComponent(`${courseText.registrationSubject}: ${title}`)}`}
       >
         {t.register}
         <span aria-hidden="true">→</span>
@@ -581,11 +581,12 @@ export default function App() {
             </div>
             <div className="contact-details">
               <p>{t.helpText}</p>
-              <a href="tel:+492086206560">0208 620 65 60</a>
-              <a href="mailto:info@sfs-schulung.de">info@sfs-schulung.de</a>
+              <a href="tel:+492083864236">0208 3864236</a>
+              <a href="tel:+492083864237">0208 3864237</a>
+              <a href="mailto:mh@sfs.nrw">mh@sfs.nrw</a>
               <p>
-                Mülheimer Straße 6<br />
-                46049 Oberhausen
+                Leineweberstraße 21-25<br />
+                45468 Mülheim an der Ruhr
               </p>
             </div>
           </div>
