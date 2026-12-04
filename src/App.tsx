@@ -377,7 +377,7 @@ function CourseCard({
       </dl>
       <a
         className="card-cta"
-        href={`mailto:mh@sfs.nrw?subject=${encodeURIComponent(`${courseText.registrationSubject}: ${title}`)}`}
+        href={`mailto:${CONTACTS[course.location].email}?subject=${encodeURIComponent(`${courseText.registrationSubject}: ${title}`)}`}
       >
         {t.register}
         <span aria-hidden="true">→</span>
@@ -385,6 +385,21 @@ function CourseCard({
     </article>
   );
 }
+
+const CONTACTS = {
+  Oberhausen: {
+    phones: ["0208 620 65 60"],
+    email: "info@sfs-schulung.de",
+    street: "Mülheimer Straße 6",
+    city: "46049 Oberhausen",
+  },
+  Mülheim: {
+    phones: ["0208 3864236", "0208 3864237"],
+    email: "mh@sfs.nrw",
+    street: "Leineweberstraße 21-25",
+    city: "45468 Mülheim an der Ruhr",
+  },
+};
 
 export default function App() {
   const [lang, setLang] = useState<Lang>("de");
@@ -581,12 +596,17 @@ export default function App() {
             </div>
             <div className="contact-details">
               <p>{t.helpText}</p>
-              <a href="tel:+492083864236">0208 3864236</a>
-              <a href="tel:+492083864237">0208 3864237</a>
-              <a href="mailto:mh@sfs.nrw">mh@sfs.nrw</a>
+              {CONTACTS[location].phones.map((phone) => (
+                <a key={phone} href={`tel:+49${phone.replace(/\D/g, "").slice(1)}`}>
+                  {phone}
+                </a>
+              ))}
+              <a href={`mailto:${CONTACTS[location].email}`}>
+                {CONTACTS[location].email}
+              </a>
               <p>
-                Leineweberstraße 21-25<br />
-                45468 Mülheim an der Ruhr
+                {CONTACTS[location].street}<br />
+                {CONTACTS[location].city}
               </p>
             </div>
           </div>
